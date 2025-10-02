@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Employee Form</title>
+    <style>
+      form {
+      border-radius: 5px;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    label {display: block;}
+
+    input[type=text], select {
+      width: 50%;
+      padding: 12px;
+      margin: 8px 0;
+      display: inline-block;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    input[type=submit] {
+      width: 50%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px;
+      margin: 20px 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type=submit]:hover {
+      background-color: #45a049;
+    }
+
+    body {
+      background-color: white;  
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+     
+    </style>
+    <script>
+    function showPopup() {
+      alert("Employee Details Added Successfully!");
+    }
+  </script>
+
+</head>
+<body>
+
+  <div class="form-container">
+    <form method="POST" onsubmit="showPopup();">
+        {{ form.hidden_tag()}}
+        {{ form.first_name.label }} {{ form.first_name(size=20) }}
+        {{ form.last_name.label }} {{ form.last_name(size=20) }}
+        {{ form.email.label }} {{ form.email(size=20) }}
+        {{ form.phone.label }} {{ form.phone(size=10) }}
+        {{ form.hire_date.label }}  {{ form.hire_date(type="date",class="date-input", style="padding:8px; border-radius:5px; border:1px solid #ccc;") }}
+        {{ form.job_title.label }} {{ form.job_title(size=50) }}
+        {{ form.salary.label }} {{ form.salary(size=20) }}
+        {{ form.submit()}}
+</form>  
+  </div>
+
+
+</body>
+</html>
+
